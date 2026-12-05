@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Baire}{\mathcal N}\newcommand{\Trees}{\mathrm{Tr}}
+\newcommand{\WF}{\mathrm{WF}}\newcommand{\UB}{\mathrm{UB}}
+\newcommand{\eval}{\operatorname{ev}}
+\hypersetup{pdftitle={A classical diagonal proof for coanalytic tree separators},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A classical diagonal proof for coanalytic tree separators\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} Goh proved by recursion-theoretic methods that every coanalytic separator of well-founded trees from trees with exactly one infinite branch is coanalytic-complete. He asked for a proof by classical descriptive set theory. We give one using coanalytic reduction, a Borel evaluator for continuous maps, and Saint Raymond's complete-pair theorem. A single continuous family gives reductions for all codes of separators and all coanalytic source sets. The target tree can encode all its parameters, have no branches on the source set, and have a perfect set of branches outside it. A countable version treats several coanalytic sets at once, even when they overlap away from their prescribed classes. In the usual tree coding, validity of a separator code is complete at the second coanalytic projective level.
+
+\smallskip\noindent\textit{Keywords.} Coanalytic sets, Wadge reduction, well-founded trees, unique branches, complete pairs, coanalytic uniformization.
+
+\section{The question}
+Suppose a rule accepts every well-founded tree and rejects every tree with exactly one infinite branch. On a tree with two branches the rule has complete freedom. How simple can the collection of accepted trees be? Goh showed that every coanalytic collection with these properties already has the full complexity of well-foundedness. At the Tianyuan workshop he asked for a classical descriptive-set-theoretic proof \cite[Problem~5]{tianyuan}. His earlier argument uses effective inseparability and recursion theory \cite{goh}. The requested change is in the proof of the theorem.
+
+Write $\Baire=\omega^\omega$ with its product topology. A tree is a downward-closed subset of $\omega^{<\omega}$. The space $\Trees$ of trees carries the topology inherited from $2^{\omega^{<\omega}}$. The sets $\WF,\UB\subseteq\Trees$ consist of the trees with zero and exactly one infinite branch, respectively. A separator here is a set $S$ satisfying $\WF\subseteq S$ and $\UB\cap S=\varnothing$. A coanalytic set is the complement of an analytic set, and an analytic set is a projection of a closed subset with an extra Baire-space coordinate. A coanalytic set $D\subseteq Y$ is \emph{complete} when each coanalytic $A\subseteq\Baire$ has the form $f^{-1}(D)$ for a continuous $f:\Baire\to Y$.
+
+Saint Raymond proved that $(\WF,\UB)$ is a complete pair \cite[Theorem~23]{sr}. This gives a tree with zero or one branch when the input belongs to one of two disjoint coanalytic sets chosen in advance. The obstacle to applying it directly is that the complement of the coanalytic source set is analytic. Instead we pose two coanalytic demands at once. The second demand says that the separator accepts the construction's own tentative output. If this demand is chosen, we produce an output in the forbidden class. Evaluating at a code of the actual construction makes the second choice impossible. The first demand then determines exactly which inputs the separator accepts.
+
+\section{The diagonal argument}
+A pair $(D_0,D_1)$ of disjoint coanalytic subsets of a Polish space $Y$ is \emph{complete} if one continuous map simultaneously pulls its two members back to any prescribed disjoint coanalytic subsets of $\Baire$. We shall use only the two forward inclusions in this definition. Let $U\subseteq\Baire\times\Baire$ and $V\subseteq\Baire\times Y$ be universal coanalytic sets, so that their sections $U_a,V_c$ range over all coanalytic subsets of the respective spaces. Such parametrizations follow by taking complements in the universal closed-projection representation \cite[\S\S25,27]{kechris}.
+
+\begin{theorem}\label{thm:diagonal}
+For each complete pair $(D_0,D_1)$ in $Y$, there exists a continuous map $\Phi:\Baire^3\to Y$ with the following property. Whenever $D_0\subseteq V_c$ and $D_1\cap V_c=\varnothing$, one has, for all $a,x\in\Baire$,
+\[
+       x\in U_a\quad\Longleftrightarrow\quad
+       \Phi(c,a,x)\in D_0\quad\Longleftrightarrow\quad
+       \Phi(c,a,x)\in V_c .
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:eval}
+For any nonempty Polish space $Y$ there is a total Borel map
+$\eval:\Baire\times\Baire^4\to Y$ whose sections include every continuous map $\Baire^4\to Y$.
+\end{lemma}
+\begin{proof}
+Interleave the four input reals to form a single real $z$. Fix a compatible complete metric on $Y$ and a countable dense sequence $(y_j)$. A real $t$ gives a table $t(k,s)$ indexed by $k\in\omega$ and finite strings $s$. To get the $k$th approximation, use the first prefix $s$ of $z$ with $t(k,s)>0$ and return $y_{t(k,s)-1}$. Use $y_0$ if there is no such prefix. The approximation is Borel in $(t,z)$, as the first hit is determined by finitely many table entries and the no-hit event is closed. Return the limit if the approximations converge, and $y_0$ otherwise. The Cauchy condition is Borel, and the limit of a convergent Borel sequence is Borel on that set.
+
+For a continuous $F$, mark $t(k,s)=j+1$ whenever $F$ maps the cylinder of $s$ into some ball of radius $2^{-k}$ about $y_j$, taking the least suitable $j$. Leave the entry zero when no ball works. Continuity ensures a hit for every $k,z$, and every hit has error less than $2^{-k}$. This table is a code for $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diagonal}]
+Work on $\Baire^4$ with coordinates $w=(t,c,a,x)$. Form the demands
+\[
+       E_0=\{w:x\in U_a\},\qquad
+       E_1=\{w:\eval(t,w)\in V_c\}.
+\]
+Both are coanalytic, since the map in the second demand is Borel. The classical coanalytic reduction theorem \cite[Theorem~35.1]{kechris} gives disjoint coanalytic $R_i\subseteq E_i$ with $R_0\cup R_1=E_0\cup E_1$. Apply completeness of the pair, using $\Baire^4\cong\Baire$, to obtain a continuous $F:\Baire^4\to Y$ with $F(R_i)\subseteq D_i$ for $i=0,1$. Choose a code $t_0$ of $F$ given by Lemma~\ref{lem:eval}, and put $\Phi(c,a,x)=F(t_0,c,a,x)$.
+
+Fix a separator code $c$ and write $w=(t_0,c,a,x)$. If $w\in R_1$, then $F(w)\in D_1$ and also $\eval(t_0,w)\in V_c$. These are the same point, while the two sets are disjoint. Hence $w\notin R_1$. If $x\in U_a$ or $\Phi(c,a,x)\in V_c$, union coverage forces $w\in R_0$. This implies both $x\in U_a$ and $\Phi(c,a,x)\in D_0\subseteq V_c$. All three conditions are equivalent. Continuity follows by taking a section of $F$.
+\end{proof}
+
+The code is chosen only after $F$ has been constructed. The evaluator need only be Borel on arbitrary tables. The continuous reduction itself is a section of $F$. Together with Saint Raymond's pair theorem this proves Goh's conclusion in ZFC by classical descriptive set theory.
+
+\section{A tree that remembers its input}
+The reductions can retain more information than a yes-or-no answer. Write $[T]$ for the closed set of infinite branches of $T$.
+
+\begin{theorem}\label{thm:trees}
+For $D_0=\WF,D_1=\UB$, the map $\Phi$ in Theorem~\ref{thm:diagonal} may be taken to be a topological embedding of $\Baire^3$ into $\Trees$. For every valid $c$ and every $a$, the output on $x\in U_a$ is well founded. On $x\notin U_a$ it lies outside $V_c$ and its branch set contains a nonempty perfect subset.
+\end{theorem}
+\begin{proof}
+For the disjoint demands $R_0,R_1$ above, the proof of Saint Raymond's Theorem~23 produces a continuous $F_0$ with no branches on $R_0$, one branch on $R_1$, and uncountably many branches elsewhere \cite[pp.~279--280]{sr}. Briefly, in his closed-fibre construction an extra closed relation projects onto the complement of $R_0\cup R_1$. Multiplying its witness fibre by a free Baire-space coordinate makes every nonempty such fibre uncountable. The section tree has precisely the paths in the corresponding fibre.
+
+Before using the evaluator, tag $F_0(w)$ with $w$. Put a copy of it above the child $0$ of a new root. Above the child $1$ add precisely the terminal nodes
+\[
+        \big\langle 1,\langle n,z(n)\rangle\big\rangle
+                   \quad(n\in\omega),
+\]
+where $\langle\cdot,\cdot\rangle$ inside the second coordinate is a fixed pairing of natural numbers and $z$ interleaves the four reals of $w$. Include all prefixes. The new tree $F(w)$ varies continuously and has exactly the same branch cardinality as $F_0(w)$. It determines $w$ continuously on its image: to read $z(n)$, inspect the nodes for successive values of the second argument of the pairing, stopping at the unique present node. Thus $F$ is a topological embedding.
+
+Now choose $t_0$ coding this tagged $F$ and apply the diagonal argument. When $x\notin U_a$, the diagonal input belongs to neither $R_i$. Its tree lies outside $V_c$ and has uncountably many branches. The perfect set theorem for closed subsets of Baire space yields the asserted perfect subset. Fixing $t_0$ preserves the embedding property.
+\end{proof}
+
+\section{Countably many tests and one forbidden class}
+Let $(D_*,D_0,D_1,\ldots)$ be a complete sequence of pairwise disjoint coanalytic subsets of $Y$. Completeness means simultaneous continuous reduction for each countable sequence of disjoint coanalytic source sets. One concrete example consists of the classes of trees having exactly $n$ branches for $n=0,1,\ldots$, in any order \cite[Theorem~27]{sr}. Camerlo obtains further examples from homeomorphism types of compact path spaces \cite[Theorem~9]{camerlo}.
+
+\begin{theorem}\label{thm:many}
+Suppose coanalytic sets $S_i$ satisfy $D_i\subseteq S_i$ and each $S_i$ misses $D_*$ and all $D_j$ with $j\ne i$. For any pairwise disjoint coanalytic sets $A_i\subseteq\Baire$, one continuous $f:\Baire\to Y$ satisfies
+\[
+                  f^{-1}(S_i)=f^{-1}(D_i)=A_i\qquad(i\in\omega).
+\]
+The map may be chosen jointly continuously in the sequences of real codes for the $S_i,A_i$ and in the point $x$. The sets $S_i$ may overlap outside the prescribed classes.
+\end{theorem}
+\begin{proof}
+Use $c$ to encode a sequence $(c_i)$ of sections of $V$ and $a$ to encode a sequence $(a_i)$ of sections of $U$, by fixed coordinate interleavings. On $w=(t,c,a,x)$ use all demands $E_i=\{w:x\in U_{a_i}\}$ and one additional demand
+\[
+                  E_*=\{w:\exists i\ \eval(t,w)\in V_{c_i}\}.
+\]
+This last demand is coanalytic because coanalytic sets are closed under countable unions. Apply countable coanalytic reduction \cite[Theorem~35.1]{kechris} to obtain disjoint coanalytic $R_j\subseteq E_j$ covering the union, where $j$ ranges over the ordinary labels and $*$. Equivalently, this is number uniformization of the coanalytic relation consisting of pairs $(w,j)$ with $w\in E_j$. Completeness gives a continuous $F$ taking $R_j$ into $D_j$. As before, use a code $t_0$ of $F$ and take the corresponding section.
+
+For valid parameters at $w=(t_0,c,a,x)$, membership in $R_*$ would put $F(w)$ in $D_*\cap\bigcup_iS_i$. Thus every true demand is covered by some ordinary $R_j$. If $x\in A_i$, disjointness of the source sets forces $j=i$. If $F(w)\in S_i$, then $F(w)\in D_j$ forces $j=i$ by the hypotheses on the tests. In either case $x\in A_i$ and $F(w)\in D_i\subseteq S_i$. This proves the identities simultaneously.
+\end{proof}
+
+For example, reserve the well-founded trees and let $S_i$ contain all trees with $i+1$ infinite branches while excluding trees with every other finite number of branches. The tests may all contain the very same trees with infinitely many branches. The theorem supplies a map whose image avoids every such overlap. The single reserved class rules out all spurious positive answers.
+
+\section{How much can uniformity buy?}
+\begin{proposition}\label{prop:sharp}
+If $A\subseteq\Baire$ is coanalytic and non-Borel, no one Borel map $f$ reduces $A$ to every coanalytic separator of a disjoint coanalytic pair $(D_0,D_1)$.
+\end{proposition}
+\begin{proof}
+Using $D_0$ as separator gives $f^{-1}(D_0)=A$. Every $y$ outside both sets may be adjoined to $D_0$, producing another coanalytic separator. Equality of the two preimages prevents $f$ from taking that value anywhere. Consequently $f^{-1}(D_1)=\Baire\setminus A$. This makes both $A$ and its complement coanalytic, so Souslin's theorem makes $A$ Borel.
+\end{proof}
+
+There is a second distinction between using a separator code and recognizing that it is valid. To make the latter precise, take the usual universal coanalytic system $V$ with continuous parametrization of sections: for each coanalytic $P\subseteq\Baire\times\Trees$ there is a continuous $h$ with $V_{h(z)}=P_z$. Such a system is obtained by coding coanalytic sets by trees for their analytic complements. A closed witness set on the product is coded by one tree on simultaneous finite prefixes. Fixing $z$ replaces the code by its section tree; each membership bit of that tree reads only a prefix of $z$. For this construction identify $\Trees$ with its closed space of binary membership codes.
+
+\begin{proposition}
+In that system, the set $K$ of codes for coanalytic separators of $\WF$ from $\UB$ is $\symbfup{\Pi}^1_2$-complete under continuous reductions.
+\end{proposition}
+\begin{proof}
+Failure means that some well-founded tree is missed or some uniquely branching tree is included. Both assertions are $\symbfup{\Sigma}^1_2$ by projection. For the lower bound, any $\symbfup{\Pi}^1_2$ set $B\subseteq\Baire$ has a coanalytic relation $R\subseteq\Baire^2$ with $z\in B$ exactly when $R_z$ is empty. Send $x$ to the linear tree $L_x$ of its finite prefixes. The range consists of the trees with exactly one node at each level and is Borel. The branch $x$ is read continuously on this range.
+
+For each $z$ form the coanalytic family
+\[
+                 S_z=\WF\ \cup\ \{L_x:(z,x)\in R\}.
+\]
+Indeed the second set is coanalytic jointly in $(z,T)$ by restricting to the Borel range and reading the unique branch there. All $S_z$ contain $\WF$. They meet $\UB$ exactly when $R_z$ is nonempty. Choose a continuous $h$ coding these sections. Then $B=h^{-1}(K)$.
+\end{proof}
+
+\paragraph{Acknowledgement.} Astra assisted in developing the diagonal argument, checking the uniform statements against the earlier complete-pair results, and preparing the exposition.
+\begin{thebibliography}{9}
+\bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Tianyuan workshop, 2025, Problem~5 (J.\ L. Goh), \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
+\bibitem{goh} J.\ L. Goh, \emph{Inseparable pairs and recursion theory}, Boise Extravaganza in Set Theory, June 2021, \href{https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/1/16136/files/2022/09/goh_inseparable_slides_BEST.pdf}{lecture slides}.
+\bibitem{sr} J. Saint Raymond, \emph{Complete pairs of coanalytic sets}, Fund. Math. \textbf{194} (2007), 267--281, \href{https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/194/3/89210/complete-pairs-of-coanalytic-sets}{publisher's edition}.
+\bibitem{camerlo} R. Camerlo, \emph{Complete sequences of coanalytic sets}, Fund. Math. \textbf{224} (2014), \href{https://www.impan.pl/shop/publication/transaction/download/product/88289}{publisher's edition}.
+\bibitem{kechris} A.\ S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995, \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
+\end{thebibliography}
+\end{document}
