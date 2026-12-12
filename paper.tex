@@ -14,95 +14,358 @@
 \hypersetup{pdftitle={A classical diagonal proof for coanalytic tree separators},pdfauthor={Zirun Nie},pdflang={en}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries A classical diagonal proof for coanalytic tree separators\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries A classical diagonal proof\\for coanalytic tree separators\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
-\noindent\textbf{Abstract.} Goh proved by recursion-theoretic methods that every coanalytic separator of well-founded trees from trees with exactly one infinite branch is coanalytic-complete. He asked for a proof by classical descriptive set theory. We give one using coanalytic reduction, a Borel evaluator for continuous maps, and Saint Raymond's complete-pair theorem. A single continuous family gives reductions for all codes of separators and all coanalytic source sets. The target tree can encode all its parameters, have no branches on the source set, and have a perfect set of branches outside it. A countable version treats several coanalytic sets at once, even when they overlap away from their prescribed classes. In the usual tree coding, validity of a separator code is complete at the second coanalytic projective level.
+\noindent\textbf{Abstract.} Goh proved that every coanalytic separator of well-founded trees from uniquely branching trees is coanalytic-complete. He asked for a classical descriptive-set-theoretic proof. We give one by realizing the closed set of comparison records for a test applied to its own output. A single embedding handles countably many tests. On acceptance, the output and each test tree dominate every given source rank by at least $\omega$. On rejection, the entire branch space is homeomorphic to Baire space. We also show that every nontrivial coanalytic property of trees invariant under homeomorphism of their branch spaces is coanalytic-complete. Every countable disjoint sequence of nonempty such classes is simultaneously complete. The coding space consists of all trees, including those with terminal nodes. Lean~4 proofs accompany the separator, rank, branch-space and invariant-completeness theorems.
 
-\smallskip\noindent\textit{Keywords.} Coanalytic sets, Wadge reduction, well-founded trees, unique branches, complete pairs, coanalytic uniformization.
+\section{A test with an unspecified answer}
+Suppose that a rule must accept every tree with no infinite branch and reject every tree with one infinite branch. It has complete freedom on a tree with two branches. To understand how much freedom this leaves, consider the task of encoding a coanalytic set $A$ by trees. On $A$ we can arrange that there are no branches. Outside $A$ there is a difficulty. Requiring exactly one branch everywhere on the complement would make that complement coanalytic too. For a non-Borel $A$ this is impossible.
 
-\section{The question}
-Suppose a rule accepts every well-founded tree and rejects every tree with exactly one infinite branch. On a tree with two branches the rule has complete freedom. How simple can the collection of accepted trees be? Goh showed that every coanalytic collection with these properties already has the full complexity of well-foundedness. At the Tianyuan workshop he asked for a classical descriptive-set-theoretic proof \cite[Problem~5]{tianyuan}. His earlier argument uses effective inseparability and recursion theory \cite{goh}. The requested change is in the proof of the theorem.
+Goh proved by recursion-theoretic methods that each coanalytic rule of this kind has the full complexity of well-foundedness \cite{goh,tianyuan}. Problem~5 of the Tianyuan list asks for a classical descriptive-set-theoretic argument. We make the test participate in the construction of its own input. The test will be forced to reject a large family of trees on which the original question imposes no condition.
 
-Write $\Baire=\omega^\omega$ with its product topology. A tree is a downward-closed subset of $\omega^{<\omega}$. The space $\Trees$ of trees carries the topology inherited from $2^{\omega^{<\omega}}$. The sets $\WF,\UB\subseteq\Trees$ consist of the trees with zero and exactly one infinite branch, respectively. A separator here is a set $S$ satisfying $\WF\subseteq S$ and $\UB\cap S=\varnothing$. A coanalytic set is the complement of an analytic set, and an analytic set is a projection of a closed subset with an extra Baire-space coordinate. A coanalytic set $D\subseteq Y$ is \emph{complete} when each coanalytic $A\subseteq\Baire$ has the form $f^{-1}(D)$ for a continuous $f:\Baire\to Y$.
-
-Saint Raymond proved that $(\WF,\UB)$ is a complete pair \cite[Theorem~23]{sr}. This gives a tree with zero or one branch when the input belongs to one of two disjoint coanalytic sets chosen in advance. The obstacle to applying it directly is that the complement of the coanalytic source set is analytic. Instead we pose two coanalytic demands at once. The second demand says that the separator accepts the construction's own tentative output. If this demand is chosen, we produce an output in the forbidden class. Evaluating at a code of the actual construction makes the second choice impossible. The first demand then determines exactly which inputs the separator accepts.
-
-\section{The diagonal argument}
-A pair $(D_0,D_1)$ of disjoint coanalytic subsets of a Polish space $Y$ is \emph{complete} if one continuous map simultaneously pulls its two members back to any prescribed disjoint coanalytic subsets of $\Baire$. We shall use only the two forward inclusions in this definition. Let $U\subseteq\Baire\times\Baire$ and $V\subseteq\Baire\times Y$ be universal coanalytic sets, so that their sections $U_a,V_c$ range over all coanalytic subsets of the respective spaces. Such parametrizations follow by taking complements in the universal closed-projection representation \cite[\S\S25,27]{kechris}.
-
-\begin{theorem}\label{thm:diagonal}
-For each complete pair $(D_0,D_1)$ in $Y$, there exists a continuous map $\Phi:\Baire^3\to Y$ with the following property. Whenever $D_0\subseteq V_c$ and $D_1\cap V_c=\varnothing$, one has, for all $a,x\in\Baire$,
+Write $\Baire=\omega^\omega$ and let $\Trees$ be the closed subspace of $2^{\omega^{<\omega}}$ consisting of downward-closed trees, including the empty tree. Write $[T]$ for the closed set of branches of $T$ and put
 \[
-       x\in U_a\quad\Longleftrightarrow\quad
-       \Phi(c,a,x)\in D_0\quad\Longleftrightarrow\quad
-       \Phi(c,a,x)\in V_c .
+   \WF=\{T:[T]=\varnothing\},\qquad
+   \UB=\{T:|[T]|=1\},\qquad
+   \mathcal H_K=\{T:[T]\cong K\}.
 \]
+Here $\cong$ denotes homeomorphism and $K$ is any closed subspace of $\Baire$. A coanalytic set is the complement of the projection of a closed set with one extra $\Baire$ coordinate. Completeness refers to continuous reductions of all coanalytic subsets of $\Baire$. A separator $S$ contains $\WF$ and misses $\UB$.
+
+\begin{theorem}[Goh's problem, with prescribed negative fibres]\label{thm:goh}
+Let $A\subseteq\Baire$ and $S\subseteq\Baire\times\Trees$ be coanalytic. There is a topological embedding $F:\Baire\to\Trees$ such that, at each $z$ for which $S_z$ is a separator,
+\[
+    z\in A\quad\Longleftrightarrow\quad F(z)\in\WF
+       \quad\Longleftrightarrow\quad F(z)\in S_z.
+\]
+If $z\notin A$ at such a parameter, then $[F(z)]\cong\Baire$.
 \end{theorem}
 
-\begin{lemma}\label{lem:eval}
-For any nonempty Polish space $Y$ there is a total Borel map
-$\eval:\Baire\times\Baire^4\to Y$ whose sections include every continuous map $\Baire^4\to Y$.
+A fixed separator gives Goh's conclusion. Taking $z$ to interleave a code for the source, a code for the separator and the input gives a single embedding for all such data. The proof will never ask whether a code is valid. Theorem~\ref{thm:gain} treats simultaneous tests and compares the ranks of the actual witness trees.
+
+A second consequence concerns a property that depends only on the topology of the space of branches. We call such a property \emph{invariant}. In this statement the topology on codes is essential. The tree can have arbitrarily many nodes that do not lie on a branch.
+
+\begin{theorem}[Invariant classes]\label{thm:inv}
+The class $\mathcal H_{\Baire}$ is the least nonempty analytic invariant class of trees under inclusion. Every nonempty proper coanalytic invariant class is coanalytic-complete by embeddings. Any countable sequence of pairwise disjoint nonempty proper coanalytic invariant classes admits simultaneous reductions by one embedding from arbitrary pairwise disjoint coanalytic sets.
+\end{theorem}
+
+Here is a concrete example. A branch space can have an isolated point, a compact neighbourhood without isolated points, or no compact neighbourhood anywhere. The last alternative includes the empty space. Among nonempty branch spaces it singles out $\Baire$. We shall force the whole negative fibre to have this type, while prescribing an arbitrary closed space on the positive side. This also explains why the coding convention matters. On pruned trees, the existence of a branch is decided by the root.
+
+Saint Raymond proved completeness of the pair $(\WF,\UB)$ and of the sequence of exact finite branch counts \cite[Theorems~23 and~27]{sr}. Camerlo and Darji studied Borel inseparability for prescribed compact spaces of branches \cite{cd}. Camerlo proved simultaneous completeness for countably many different compact types \cite[Theorem~9]{camerlo}. We use the same principle of recording choices in closed fibres. The two points needed here are control of \emph{every} nonempty open part of the residual fibre and the ability to prescribe a demand that reads the resulting tree. The proof of Theorem~\ref{thm:goh} below needs neither a complete-pair theorem nor a universal evaluator. Section~\ref{sec:abstract} gives a separate argument for abstract complete sequences.
+
+\section{Realizing a closed set that reads its output}\label{sec:realize}
+Let $s^\frown i$ denote extension by one digit. Write $z\sim_n w$ if the two reals agree below $n$. Use the finite boxes
+\[
+     E_n=\{s: |s|<n,\ \forall i<|s|\ \ s(i)<n\}
+\]
+and write $T\equiv_n U$ if $T,U$ agree on $E_n$. Each finite observation lies in some box. We allow raw codes $T\subseteq\omega^{<\omega}$ in the next construction. The map
+\[
+ T\longmapsto\{s:\text{every prefix of }s\text{ belongs to }T\}
+\]
+is a retraction onto $\Trees$ preserving agreement on every box. Thus a continuous tree-valued map defined on true trees extends to raw codes.
+
+\begin{lemma}[Closed realization]\label{lem:fixed}
+For a closed $P\subseteq\Baire\times 2^{\omega^{<\omega}}\times\Baire$ there is an embedding $F$ with
+\[
+       [F(z)]=\{0^\frown f:P(z,F(z),f)\},
+       \qquad z\sim_n w\ \Longrightarrow\ F(z)\equiv_{n+1} F(w).
+\]
+Here $0^\frown f$ means that the digit $0$ is prepended to $f$.
 \end{lemma}
 \begin{proof}
-Interleave the four input reals to form a single real $z$. Fix a compatible complete metric on $Y$ and a countable dense sequence $(y_j)$. A real $t$ gives a table $t(k,s)$ indexed by $k\in\omega$ and finite strings $s$. To get the $k$th approximation, use the first prefix $s$ of $z$ with $t(k,s)>0$ and return $y_{t(k,s)-1}$. Use $y_0$ if there is no such prefix. The approximation is Borel in $(t,z)$, as the first hit is determined by finitely many table entries and the no-hit event is closed. Return the limit if the approximations converge, and $y_0$ otherwise. The Cauchy condition is Borel, and the limit of a convergent Borel sequence is Borel on that set.
-
-For a continuous $F$, mark $t(k,s)=j+1$ whenever $F$ maps the cylinder of $s$ into some ball of radius $2^{-k}$ about $y_j$, taking the least suitable $j$. Leave the entry zero when no ball works. Continuity ensures a hit for every $k,z$, and every hit has error less than $2^{-k}$. This table is a code for $F$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:diagonal}]
-Work on $\Baire^4$ with coordinates $w=(t,c,a,x)$. Form the demands
+Define $L(z,T)$ by including the root and using two kinds of children. For $|s|=m$, put $0^\frown s$ into the tree exactly when
 \[
-       E_0=\{w:x\in U_a\},\qquad
-       E_1=\{w:\eval(t,w)\in V_c\}.
+   \exists(w,U,g)\in P\quad
+      w\sim_m z,\quad U\equiv_m T,\quad g\mathbin{\upharpoonright}m=s.
 \]
-Both are coanalytic, since the map in the second demand is Borel. The classical coanalytic reduction theorem \cite[Theorem~35.1]{kechris} gives disjoint coanalytic $R_i\subseteq E_i$ with $R_0\cup R_1=E_0\cup E_1$. Apply completeness of the pair, using $\Baire^4\cong\Baire$, to obtain a continuous $F:\Baire^4\to Y$ with $F(R_i)\subseteq D_i$ for $i=0,1$. Choose a code $t_0$ of $F$ given by Lemma~\ref{lem:eval}, and put $\Phi(c,a,x)=F(t_0,c,a,x)$.
+Above each child $i+1$ place just the terminal node $\langle i+1,z(i)\rangle$. These rules give a tree. The second rule ensures that $z$ can be recovered continuously on the image, since to determine $z(i)$ we search for the unique present node of that form. Only the first child carries infinite paths. The witnesses for all prefixes of $f$ converge to $(z,T,f)$, so closedness gives
+\[
+                   0^\frown f\in[L(z,T)]\ \Longleftrightarrow\ P(z,T,f).
+\]
+The membership tests are tests of existence for fixed finite observations. They need no effective procedure.
 
-Fix a separator code $c$ and write $w=(t_0,c,a,x)$. If $w\in R_1$, then $F(w)\in D_1$ and also $\eval(t_0,w)\in V_c$. These are the same point, while the two sets are disjoint. Hence $w\notin R_1$. If $x\in U_a$ or $\Phi(c,a,x)\in V_c$, union coverage forces $w\in R_0$. This implies both $x\in U_a$ and $\Phi(c,a,x)\in D_0\subseteq V_c$. All three conditions are equivalent. Continuity follows by taking a section of $F$.
+The crucial delay is visible in the extra first digit. If $z\sim_n w$ and $T\equiv_n U$, then $L(z,T)\equiv_{n+1}L(w,U)$. Indeed the main part of a node in $E_{n+1}$ reads a box of index at most $n$, and a visible marker has $i<n$.
+
+Set $T_0=\varnothing$ and $T_{k+1}=L(z,T_k)$. Induction on $n$ shows that all stages $k\ge n$ agree on $E_n$. Their stationary values define a tree $F(z)$ satisfying $F(z)=L(z,F(z))$. Two fixed points agree on every box by the same induction. For two parameters agreeing below $n$, induction starting at the empty box gives agreement of the fixed points on $E_{n+1}$. The path identity and the inverse given by the markers finish the proof.
 \end{proof}
 
-The code is chosen only after $F$ has been constructed. The evaluator need only be Borel on arbitrary tables. The continuous reduction itself is a section of $F$. Together with Saint Raymond's pair theorem this proves Goh's conclusion in ZFC by classical descriptive set theory.
+We use a simple test for the topology of the resulting fibres. Say that a closed set $C\subseteq\Baire$ has \emph{unbounded coordinates locally} if for every $f\in C$ and $n$ there is a $k$ such that
+\[
+                  \{g(k):g\in C,\ g\sim_n f\}
+        \quad\text{is unbounded in }\omega .
+\]
+This is vacuous for the empty set.
 
-\section{A tree that remembers its input}
-The reductions can retain more information than a yes-or-no answer. Write $[T]$ for the closed set of infinite branches of $T$.
+\begin{lemma}\label{lem:baire}
+For a nonempty closed set $C$ the following are equivalent. It has unbounded coordinates locally, it has no nonempty compact open subset, and it is homeomorphic to $\Baire$.
+\end{lemma}
+\begin{proof}
+A closed cylinder in $C$ with every coordinate bounded is a closed subset of a product of finite sets, hence compact. Conversely a compact open subset contains a nonempty cylinder compact in its own right, with all coordinates bounded.
 
-\begin{theorem}\label{thm:trees}
-For $D_0=\WF,D_1=\UB$, the map $\Phi$ in Theorem~\ref{thm:diagonal} may be taken to be a topological embedding of $\Baire^3$ into $\Trees$. For every valid $c$ and every $a$, the output on $x\in U_a$ is well founded. On $x\notin U_a$ it lies outside $V_c$ and its branch set contains a nonempty perfect subset.
+Start with $C$. In a nonempty cylinder of length $n$ choose an unbounded coordinate $k$ and partition by the realized extensions of length $\max(n,k)+1$. These form a countably infinite family of nonempty clopen cylinders. Enumerate and repeat at all stages. Each sequence of indices determines nested cylinders whose lengths tend to infinity. Their common point belongs to $C$ by closedness. Conversely each point lies in a unique child at every stage. The resulting bijection and its inverse are continuous by the cylinder descriptions. Finally every nonempty open subset of $\Baire$ contains a closed copy of $\Baire$ given by a basic cylinder and hence is noncompact.
+\end{proof}
+
+\section{A closed record of a tree comparison}\label{sec:compare}
+For trees $U,V$ consider a game with position $(s,t)$, initially the two roots. The first player extends $t$ in $V$. The second player answers by extending $s$ in $U$. They alternate in this order, and a player with no move loses. An infinite play will cause no difficulty. We need existence and uniqueness of a record under different hypotheses, and will give the argument directly.
+
+For a relation $R$ on pairs of nodes define
+\begin{align*}
+ M_R(s,t)&\ \Longleftrightarrow\
+       \exists i\ \big(s^\frown i\in U\ \land\ R(s^\frown i,t)\big),\\
+ \Gamma R(s,t)&\ \Longleftrightarrow\
+       \forall j\ \big(t^\frown j\in V\ \Longrightarrow\ M_R(s,t^\frown j)\big).
+\end{align*}
+Positions outside the trees are allowed. Membership is tested on children. A \emph{simulation} of $V$ inside $U$ is a relation $R\subseteq\Gamma R$. Its meaning is that all the required replies can be made while keeping the relation true.
+
+The union $R_{\max}$ of all simulations is one by monotonicity. Then $\Gamma R_{\max}$ is also a simulation, whence $\Gamma R_{\max}=R_{\max}$. A path above $s$ in $U$ puts $(s,t)$ into $R_{\max}$ for every $t$, by following that path independently of the other player. Conversely, if $(s,t)$ belongs to a simulation and $t$ lies on a path in $V$, following that path and choosing a reply at each step produces a path above $s$ in $U$.
+
+If either tree is well founded, there is a unique fixed relation. For instance, for $U$ well founded use induction on $s$ to prove agreement of two fixed relations at $(s,t)$ for every $t$. Each test in $\Gamma$ uses the relation at a child of $s$. With $V$ well founded induct on $t$ instead. Well-founded induction applies also at a node outside the tree, since such a node has no legal child.
+
+\subsection*{Why record the least reply?}
+Arbitrary winning choices can give many records even for a one-move game. A fixed relation need not be a closed condition on its bits either, since a claimed reply might keep moving farther out along the list of children. We store a least witness with zero reserved for failure.
+
+For $P\subseteq\omega$ let $\lambda(P)$ be $0$ if $P$ is empty and $1+\min P$ otherwise. A record consists first of two arrays of natural numbers $l,r$ satisfying
+\begin{align}
+ l(s,t)&=\lambda\{i:s^\frown i\in U,\ r(s^\frown i,t)=0\},\label{eq:l}\\
+ r(s,t)&=\lambda\{j:t^\frown j\in V,\ l(s,t^\frown j)=0\},\label{eq:r}\\
+ r(\varnothing,\varnothing)&=0.\label{eq:root}
+\end{align}
+A positive entry identifies one winning move for the side about to play. For a zero entry, failure of the claim is witnessed by a single successful child. For a positive entry, correctness checks the named child and finitely many predecessors. Thus the array conditions are closed jointly in the trees and the arrays.
+
+Without \eqref{eq:root}, the zero set of $r$ is a fixed relation for $\Gamma$. Conversely, given a fixed relation $R$, define $l$ by \eqref{eq:l} using membership in $R$ in place of the zero test, then define $r$ by \eqref{eq:r}. The zero set of $r$ is exactly $R$, so \eqref{eq:l} also holds. This is a bijection. In particular \eqref{eq:root} can be imposed precisely when $(\varnothing,\varnothing)\in R_{\max}$.
+
+Add countably many slots $(a_i,b_i)\in\omega\times\Baire$. In each slot require
+\[
+        a_i=0\ \Longrightarrow\ b_i=0^\omega,\qquad
+        a_i>0\ \Longrightarrow\ b_i\in[V].
+\]
+Use a fixed enumeration of all scalar coordinates to view the full record as a real. Write $C(U,V)$ for the set of full records satisfying all these conditions. Closedness includes the slot conditions. A single optional slot would leave a clopen part in which it is inactive. Infinitely many slots ensure that every finite observation leaves a fresh one.
+
+\par\filbreak
+\begin{lemma}\label{lem:record}
+The relation $f\in C(U,V)$ is closed. The following hold.
+\begin{enumerate}
+\item If $[U]\ne\varnothing$, then $C(U,V)\ne\varnothing$.
+\item If $[V]=\varnothing$, then $C(U,V)$ has at most one element.
+\item If $[V]\ne\varnothing$, then $C(U,V)$ is empty when $[U]=\varnothing$, and is homeomorphic to $\Baire$ otherwise.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion take $R_{\max}$ and leave all slots inactive. For the second, the arrays are unique whenever they exist, and each slot is forced to be inactive. For the third, a record lets us transfer any path of $V$ to $U$. In a nonempty record set, fix a path of $V$. After observing any finite prefix of a record, choose an untouched slot, put the path there and let its positive tag vary without bound. Lemma~\ref{lem:baire} applies.
+\end{proof}
+
+For comparison with Saint Raymond's pair theorem, take disjoint coanalytic sets $X,Y$ and continuous trees $U(z),V(z)$ well founded exactly on $X,Y$, respectively. Such trees are obtained from closed projections by the construction of $L$ in Lemma~\ref{lem:fixed}, ignoring the tentative tree. Then $C(U(z),V(z))$ is empty on $X$, a singleton on $Y$, and a copy of $\Baire$ elsewhere. The closed realization gives an embedding with exactly these branch spaces.
+
+\subsection*{Letting the opponent inspect the resulting tree}
+\begin{proof}[Proof of Theorem~\ref{thm:goh}]
+Choose continuous trees $U(z)$ and $V(z,T)$ so that
+\[
+    U(z)\in\WF\ \Longleftrightarrow\ z\in A,\qquad
+    V(z,T)\in\WF\ \Longleftrightarrow\ T\in S_z .
+\]
+Apply Lemma~\ref{lem:fixed} to the closed relation $f\in C(U(z),V(z,T))$. At a valid parameter abbreviate $T=F(z)$, $U=U(z)$, $V=V(z,T)$. Thus $[T]$ is the record set with one extra initial digit.
+
+If $V$ is well founded, $T$ has at most one branch. Exactly one would imply $T\notin S_z$, contradicting $V\in\WF$. Therefore $T$ is well founded. Conversely well-foundedness of $T$ forces acceptance by $S_z$, so $V$ is well founded. This settles the second equivalence.
+
+If $U$ has a branch, a record exists, hence $T$ has a branch. If $T$ has a branch then $V$ has one by the preceding equivalence. A record and this branch give a branch of $U$. The remaining assertion follows from Lemma~\ref{lem:record}(3).
+\end{proof}
+
+\section{Simultaneous comparisons with a rank gap}\label{sec:rank}
+For a well-founded tree $U$ define
+\[
+      \rho_U(s)=\sup\{\rho_U(s^\frown i)+1:s^\frown i\in U\},\qquad
+      \rho(U)=\rho_U(\varnothing).
+\]
+This gives rank zero to every missing position. Define $U\prec V$ to mean that there is a child of the root of $V$ at which the root of $U$ can be simulated. In this notation the tree on the right supplies the replies.
+
+\begin{lemma}\label{lem:strict}
+If $C(U,V)$ is empty, then $U\prec V$. For well-founded trees,
+$U\prec V$ is equivalent to $\rho(U)<\rho(V)$.
+\end{lemma}
+\begin{proof}
+Let $R=R_{\max}$ in the comparison from Section~\ref{sec:compare}. Emptiness means that $R$ omits the root pair. Negating the fixed point equation gives a child $t$ of the root of $V$ with $\neg M_R(\varnothing,t)$. The relation
+\[
+                    Q(t,s)\ \Longleftrightarrow\ \neg M_R(s,t)
+\]
+is a simulation in the opposite direction. Indeed for each child $s'$ in $U$ we have $\neg R(s',t)$, and the negated equation gives a child $t'$ with $\neg M_R(s',t')$.
+
+For well-founded trees, induction on $s$ shows that a simulation of $s$ at $t$ implies $\rho_U(s)\le\rho_V(t)$. For each child of $s$, its match has rank below $\rho_V(t)$ and at least the rank of that child. Conversely the rank inequality itself is a simulation. Given $\rho_U(s')<\rho_V(t)$, the supremum defining $\rho_V(t)$ supplies a child $t'$ with $\rho_U(s')\le\rho_V(t')$. Applying this fact at a child of the root proves the strict statement.
+\end{proof}
+
+\begin{theorem}[Simultaneous rank amplification]\label{thm:gain}
+Let $U_j(z)$ and $V_i(z,T)$, $i,j\in\omega$, be continuous tree-valued maps. There is an embedding $F$ with the following properties at every $z$ for which all the classes $\{T:V_i(z,T)\in\WF\}$ are separators. Put $T=F(z)$. For each $i$,
+\[
+     (\forall j\ U_j(z)\in\WF)\quad\Longleftrightarrow\quad
+     T\in\WF\quad\Longleftrightarrow\quad V_i(z,T)\in\WF.
+\]
+On failure $[T]\cong\Baire$. On success, simultaneously for all $i,j$,
+\[
+ \rho(U_j(z))+\omega\ \le\
+               \min\{\rho(T),\rho(V_i(z,T))\}.
+\]
+The embedding can again be chosen with the modulus of Lemma~\ref{lem:fixed}.
 \end{theorem}
 \begin{proof}
-For the disjoint demands $R_0,R_1$ above, the proof of Saint Raymond's Theorem~23 produces a continuous $F_0$ with no branches on $R_0$, one branch on $R_1$, and uncountably many branches elsewhere \cite[pp.~279--280]{sr}. Briefly, in his closed-fibre construction an extra closed relation projects onto the complement of $R_0\cup R_1$. Multiplying its witness fibre by a free Baire-space coordinate makes every nonempty such fibre uncountable. The section tree has precisely the paths in the corresponding fibre.
+Add the identity test $T\mapsto T$ to the list, renumbering all the tests from zero. Extend them to raw codes by the prefix retraction. In the construction suppress the parameters and write $U_j,V_i$.
 
-Before using the evaluator, tag $F_0(w)$ with $w$. Put a copy of it above the child $0$ of a new root. Above the child $1$ add precisely the terminal nodes
+\emph{The source.} Form a tree $U$ whose first move is a pair $(d,j)$. The next $d$ moves are arbitrary. Subsequent moves follow $U_j$, testing each nonempty prefix after the delay. Include the root and all prefixes up to the end of the delay. The tree is well founded exactly when every $U_j$ is. It contains copies of every source after arbitrarily long finite waits.
+
+\emph{The test.} Form $V$ so that coordinate $i$ ignores the first $i+1$ moves and then reads one digit per move. A single natural number carries all digits needed at a given level. For example, fix a pairing with both projections bounded by the paired value and obtain the $i$th digit $\pi_i$ by taking $i$ second projections followed by a first projection. Any finite initial list can be packed by nested pairing. Define
 \[
-        \big\langle 1,\langle n,z(n)\rangle\big\rangle
-                   \quad(n\in\omega),
+ p_i(u)=\big\langle\pi_i(u(k)): i+1\le k<|u|\big\rangle,\qquad
+ u\in V\ \Longleftrightarrow\
+      \forall i\ (i+1<|u|\ \Longrightarrow\ p_i(u)\in V_i).
 \]
-where $\langle\cdot,\cdot\rangle$ inside the second coordinate is a fixed pairing of natural numbers and $z$ interleaves the four reals of $w$. Include all prefixes. The new tree $F(w)$ varies continuously and has exactly the same branch cardinality as $F_0(w)$. It determines $w$ continuously on its image: to read $z(n)$, inspect the nodes for successive values of the second argument of the pairing, stopping at the unique present node. Thus $F$ is a topological embedding.
+A path gives a path in every $V_i$. Given such paths, at time $k$ pack the digits numbered $k-i-1$ of the chosen paths for all $i<k$. This gives a path in $V$. Hence $V$ is well founded exactly when some $V_i$ is. For both constructions any prescribed finite box depends on finitely many boxes in finitely many components. In particular the aggregate maps are continuous, including at parameters where no separation hypothesis holds.
 
-Now choose $t_0$ coding this tagged $F$ and apply the diagonal argument. When $x\notin U_a$, the diagonal input belongs to neither $R_i$. Its tree lies outside $V_c$ and has uncountably many branches. The perfect set theorem for closed subsets of Baire space yields the asserted perfect subset. Fixing $t_0$ preserves the embedding property.
+Apply the closed realization to $C(U,V)$. The aggregate test accepts the union of the individual acceptance sets. This union is a separator at the specified parameters. The argument of Theorem~\ref{thm:goh} makes the union accept exactly when the output is well founded. If that happens all tests must accept. If the union rejects, all reject. This proves the equivalences and the assertion about branches.
+
+\emph{Recovering the rank bound in each coordinate.} Suppose $T$ is well founded. The record set is empty, giving a simulation of $U$ at a child of $V$ by Lemma~\ref{lem:strict}. Fix $j,i,n$ and take the first move $(i+n,j)$ in $U$, followed by $i+n$ zeros. Match each of these moves using the simulation. The resulting position $u$ in $V$ has length $i+n+2$, counting the initial child. Therefore $p_i(u)$ has length $n+1$ and belongs to $V_i$.
+
+At this point the copy of $U_j$ is ready to start. Every future extension on the product side extends $p_i(u)$ by exactly one digit. In detail, let $s$ be the chosen initial string on the source side and $Q$ the simulation. Relate $v$ to $x$ when some $w$ with $|w|\ge i+1$ satisfies $p_i(w)=v$ and $Q(w,s^\frown x)$. A child of $x$ in $U_j$ gives a child of $s^\frown x$ in $U$. Project the reply $w^\frown a$ to $v^\frown\pi_i(a)$ to obtain the required reply in $V_i$. This proves the simulation of the root of $U_j$ at $p_i(u)$.
+
+It follows that $\rho_{V_i}(p_i(u))\ge\rho(U_j)$. Climbing the $n+1$ edges to the root yields $\rho(V_i)\ge\rho(U_j)+(n+1)$. The same trees work for every $n$, so taking the supremum gives the asserted bound, including the identity test.
 \end{proof}
 
-\section{Countably many tests and one forbidden class}
-Let $(D_*,D_0,D_1,\ldots)$ be a complete sequence of pairwise disjoint coanalytic subsets of $Y$. Completeness means simultaneous continuous reduction for each countable sequence of disjoint coanalytic source sets. One concrete example consists of the classes of trees having exactly $n$ branches for $n=0,1,\ldots$, in any order \cite[Theorem~27]{sr}. Camerlo obtains further examples from homeomorphism types of compact path spaces \cite[Theorem~9]{camerlo}.
+The bound concerns the presentations supplied to the theorem. Changing the witness tree can change the ordinal without changing the acceptance set. For example one can prescribe any countable additional delay $\eta$ in advance. Replace each source $U$ by a continuous transform $U^\eta$ with the same well-foundedness status and rank $\rho(U)+\eta$ on well-founded inputs. Start with $U^0=U$. At a successor put a copy with its root included below one new root. At a nonzero limit $\lambda$ take a strictly increasing cofinal sequence $\eta_k$ and put copies of $U^{\eta_k}$ with their roots included under distinct first moves. The rank at the new root is $\sup_k(\rho(U)+\eta_k+1)=\rho(U)+\lambda$. Branches in the new tree must enter a single copy, and each membership bit is continuous by induction. Theorem~\ref{thm:gain} now gives the bound $\rho(U)+\eta+\omega$ for the original unmodified tests.
+
+For an application with fixed tests, take $U_0$ to be an input tree and include it repeatedly as the source, coding the input by a real. Iterating the resulting reduction on well-founded trees makes the output rank increase by at least $\omega$ each time. The individual accepting witness trees grow beyond the rank of the preceding input, even when the tests use very different presentations.
+
+\section{Prescribing a space of branches}\label{sec:shape}
+A zero-dimensional Polish space can be represented as a closed subspace of $\Baire$. Indeed choose a compatible complete metric and refine by countable clopen partitions of successively smaller mesh. At each step a countable clopen cover by sets of the required diameter can be made disjoint by removing finitely many earlier sets from each member. Code the successively chosen indices. The admissible sequences form a closed set, and completeness gives a point for every admissible sequence. We write $K$ for a fixed closed representative, possibly empty.
+
+\begin{theorem}[Choice of the positive fibre]\label{thm:choice}
+For every coanalytic $S\subseteq\Baire\times\Trees$ and every $K$ there is a topological embedding $F:\Baire\to\Trees$ satisfying
+\[
+ [F(z)]\cong
+ \begin{cases}
+ K & \text{if }F(z)\in S_z,\\
+ \Baire & \text{if }F(z)\notin S_z.
+ \end{cases}
+\]
+No separation hypothesis is imposed on $S$.
+\end{theorem}
+\begin{proof}
+Choose a closed witness relation $P$ with $T\notin S_z$ equivalent to $P_{z,T}\ne\varnothing$. We describe a closed relation by specifying its fibres at $(z,T)$. Products of two reals are encoded by coordinatewise pairing. Apply Lemma~\ref{lem:fixed} to this relation, so the output has the prescribed fibre at its own code.
+
+If $K=\varnothing$, take $P_{z,T}\times\Baire$. Every nonempty product of a closed space with $\Baire$ is homeomorphic to $\Baire$ by Lemma~\ref{lem:baire}. For $K\ne\varnothing$, let $I$ be the full tree and let $V(z,T)$ be a continuous tree with a branch exactly when $P_{z,T}\ne\varnothing$. Take the fibre
+\[
+                         K\times C(I,V(z,T)).
+\]
+The second factor always has a point. It is a singleton on acceptance and a copy of $\Baire$ on rejection by Lemma~\ref{lem:record}. The two alternatives follow.
+\end{proof}
+
+For example, suppose a coanalytic family misses \emph{all} presentations of one fixed $K$. Then the embedding of Theorem~\ref{thm:choice} produces presentations of $\Baire$ outside the family. This holds even when the family distinguishes trees with homeomorphic bodies. If the family also contains every presentation of $\Baire$, the two requirements contradict one another.
+
+\begin{lemma}\label{lem:analytic}
+The class $\mathcal H_{\Baire}$ is analytic.
+\end{lemma}
+\begin{proof}
+A nonempty branch space is homeomorphic to $\Baire$ exactly when no basic cylinder cuts out a nonempty compact space, by Lemma~\ref{lem:baire}. Trees with nonempty compact body form a coanalytic class by Camerlo and Darji \cite[Lemma~1.2]{cd}. Taking the subtree at a fixed node is continuous. Thus the stated test is the intersection of the analytic nonemptiness test and countably many analytic exclusions.
+
+We give a comparison proof of the compact-body test to make the upper bound explicit. Give every position rank $\rho$ in its subtree if that subtree is well founded and value $\infty$ otherwise. Say that a child dominates another if the latter can be simulated at the former. This is precisely the extended rank comparison $\ge$ by Lemma~\ref{lem:strict} and the path-transfer argument. It is analytic, since the simulation is a real subject to countably many Borel conditions.
+
+Starting at the root, allow a finite walk which always takes a child dominating every sibling. Accept the walk as a witness if its last position has no children, or satisfies
+\[
+ \forall N\ \exists j>N\quad
+ j\text{ is a child dominating every child with index at most }N.
+\]
+Existence of this walk is analytic, using countable intersections and unions. In a well-founded tree such a walk exists. At a nonterminal position where the displayed test fails, take a witnessing $N$. Some child has index at most $N$, since otherwise failure and nonterminality would be incompatible. A maximum-ranked child among those with index at most $N$ dominates all remaining children by failure of the test. Continue until the walk stops, which it must by well-foundedness.
+
+In a tree with a branch, the permitted walks from the root stay on live nodes, those with an infinite continuation. At such a node any live child is permitted. The displayed test holds exactly when there are infinitely many live children. Indeed, a finite set of live children can be placed below a single bound, and a well-founded child cannot dominate a live one. Thus the walk exists precisely when the tree of live nodes has an infinitely splitting position. This is equivalent to noncompactness of the nonempty body. Infinite splitting gives an infinite projection on a discrete coordinate. Finite branching throughout gives finite projections at all levels. The witness test therefore describes exactly the complement of the nonempty compact-body class.
+\end{proof}
+
+\begin{proof}[Proof of the first two assertions of Theorem~\ref{thm:inv}]
+If $\mathcal A$ is a nonempty analytic invariant class, choose $K$ realized in it. Its coanalytic complement misses $\mathcal H_K$. Theorem~\ref{thm:choice} places some presentation of $\Baire$ in $\mathcal A$, hence all such presentations lie in $\mathcal A$. Lemma~\ref{lem:analytic} proves minimality.
+
+Now let $D$ be nonempty, proper, coanalytic and invariant. Its complement contains $\mathcal H_{\Baire}$. Fix a $K$ realized in $D$. For arbitrary coanalytic $A$ use $S_z=\Trees$ on $A$ and $S_z=\varnothing$ elsewhere. Theorem~\ref{thm:choice} gives an embedding with $F^{-1}(D)=A$.
+\end{proof}
+
+There is a hardness statement even without any definability assumption on an invariant property $D$. As long as $D$ is nontrivial, the side of the partition $\{D,\Trees\setminus D\}$ missing $\mathcal H_{\Baire}$ is coanalytic-hard. Choose a type on that side and use the same two-space construction. In particular a Borel invariant in this coding has to be trivial. For an arbitrary coding this last conclusion would be false.
+
+\section{Countably many prescribed spaces and tests}\label{sec:many}
+The single-space argument has a simultaneous version. Unlike a statement of completeness for a sequence of classes, the next lemma makes no complexity assumption on the individual homeomorphism classes.
+
+\begin{lemma}\label{lem:spaces}
+Let $X$ be a closed subspace of $\Baire$ and let $(A_j)_{j\in J}$ be a nonempty finite or countable family of pairwise disjoint coanalytic subsets of $X$. For any closed spaces $K_j\subseteq\Baire$ there is a closed $P\subseteq X\times\Baire$ with
+\[
+ P_x\cong K_j\quad(x\in A_j),\qquad
+ P_x\cong\Baire\quad\big(x\notin\textstyle\bigcup_j A_j\big).
+\]
+\end{lemma}
+\begin{proof}
+For each $j$ apply the disjoint-pair construction following Lemma~\ref{lem:record}, with first set $\bigcup_{k\ne j}A_k$ and second set $A_j$. These are coanalytic since the analytic sets are closed under countable intersection, by packing witnesses in one real. This gives closed fibres $P^j_x$ empty on the other labels, singletons at label $j$, and copies of $\Baire$ off all labels. The construction works over $X$ by restricting the parameter. All the coanalytic sets of $X$ extend to coanalytic sets of $\Baire$, and the fibre conditions are needed only on $X$.
+
+Take the disjoint sum of $P^j_x\times K_j$ over $j$. Add a further summand $W_x\times\Baire$, where $W$ is a closed witness for the analytic complement of $\bigcup_j A_j$. A first digit specifies the summand. Each summand is closed over $X$, so the relation obtained is closed, since the first digit of a convergent sequence is eventually constant. At a label there is just the prescribed space, possibly empty. Away from the labels at least the last summand is nonempty, and every nonempty summand is homeomorphic to $\Baire$. The resulting sum is homeomorphic to $\Baire$ by Lemma~\ref{lem:baire}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:inv}]
+Choose one $K_j$ from each given class. Apply Lemma~\ref{lem:spaces} to the disjoint source sets, followed by Lemma~\ref{lem:fixed} with no dependence on the tentative tree. At each label the image belongs to exactly the required class. Outside the union it lies in $\mathcal H_{\Baire}$, which all the given classes miss by the first assertion of Theorem~\ref{thm:inv}.
+\end{proof}
+
+\subsection*{Overlapping tests}
+There is a useful extension to tests that need respect the topology of a branch space only on specified types. We first recall the reduction argument for countably many coanalytic demands $E_j$ on a closed subspace of Baire space. Present $E_j$ by well-foundedness of a continuous tree $W_j$. At any point with at least one true demand, select the least index of minimum well-founded rank. The selected sets $R_j\subseteq E_j$ are disjoint, coanalytic and cover $\bigcup_j E_j$. Indeed, besides $W_j\in\WF$, require
+\begin{itemize}
+\item for each $k<j$, the root of $W_k$ cannot be simulated at the root of $W_j$,
+\item for each $k>j$, the root of $W_k$ cannot be simulated at any child of the root of $W_j$.
+\end{itemize}
+The forbidden comparisons are analytic, and Lemma~\ref{lem:strict} with path transfer verifies the choice including ties. This is the countable reduction principle \cite[Section~35]{kechris}. Interleaving coordinates and using fixed binary membership codes for trees puts $\Baire\times\Trees$ in the allowed family of parameter spaces.
 
 \begin{theorem}\label{thm:many}
-Suppose coanalytic sets $S_i$ satisfy $D_i\subseteq S_i$ and each $S_i$ misses $D_*$ and all $D_j$ with $j\ne i$. For any pairwise disjoint coanalytic sets $A_i\subseteq\Baire$, one continuous $f:\Baire\to Y$ satisfies
+Let $K_*,K_0,K_1,\ldots$ be closed subspaces of $\Baire$. Let $A_i\subseteq\Baire$ and $S_i\subseteq\Baire\times\Trees$ be coanalytic. A single embedding $F$ has the following properties at every $z$ satisfying the conditions below.
+\begin{enumerate}
+\item At most one $A_i$ contains $z$.
+\item Each $(S_i)_z$ contains $\mathcal H_{K_i}$ and misses $\mathcal H_{K_*}$ and all $\mathcal H_{K_j}$ for $j\ne i$.
+\end{enumerate}
+At those parameters, for every $i$,
 \[
-                  f^{-1}(S_i)=f^{-1}(D_i)=A_i\qquad(i\in\omega).
+ z\in A_i\quad\Longleftrightarrow\quad F(z)\in\mathcal H_{K_i}
+       \quad\Longleftrightarrow\quad F(z)\in(S_i)_z.
 \]
-The map may be chosen jointly continuously in the sequences of real codes for the $S_i,A_i$ and in the point $x$. The sets $S_i$ may overlap outside the prescribed classes.
+Outside the union of the $A_i$, the branch space of $F(z)$ is homeomorphic to $\Baire$.
 \end{theorem}
 \begin{proof}
-Use $c$ to encode a sequence $(c_i)$ of sections of $V$ and $a$ to encode a sequence $(a_i)$ of sections of $U$, by fixed coordinate interleavings. On $w=(t,c,a,x)$ use all demands $E_i=\{w:x\in U_{a_i}\}$ and one additional demand
+On $(z,T)$ impose the demands
 \[
-                  E_*=\{w:\exists i\ \eval(t,w)\in V_{c_i}\}.
+  E_i:\ z\in A_i,\qquad E_*:\ \exists i\ T\in(S_i)_z .
 \]
-This last demand is coanalytic because coanalytic sets are closed under countable unions. Apply countable coanalytic reduction \cite[Theorem~35.1]{kechris} to obtain disjoint coanalytic $R_j\subseteq E_j$ covering the union, where $j$ ranges over the ordinary labels and $*$. Equivalently, this is number uniformization of the coanalytic relation consisting of pairs $(w,j)$ with $w\in E_j$. Completeness gives a continuous $F$ taking $R_j$ into $D_j$. As before, use a code $t_0$ of $F$ and take the corresponding section.
+Apply countable reduction to obtain $R_j$, including $R_*$. Realize the types $K_j$ on them by Lemma~\ref{lem:spaces} and use Lemma~\ref{lem:fixed} to let $T=F(z)$ in that same closed relation.
 
-For valid parameters at $w=(t_0,c,a,x)$, membership in $R_*$ would put $F(w)$ in $D_*\cap\bigcup_iS_i$. Thus every true demand is covered by some ordinary $R_j$. If $x\in A_i$, disjointness of the source sets forces $j=i$. If $F(w)\in S_i$, then $F(w)\in D_j$ forces $j=i$ by the hypotheses on the tests. In either case $x\in A_i$ and $F(w)\in D_i\subseteq S_i$. This proves the identities simultaneously.
+At a parameter satisfying the hypotheses, $R_*$ is impossible. It would force both type $K_*$ and acceptance by some test. Thus if any demand is true, exactly one ordinary label is selected and it must be the unique true source label. The output has the corresponding type and only its own test accepts. If no demand is true, the residual fibre applies and all tests reject. Containment of every $\mathcal H_{K_i}$ in its test also excludes those types in the latter case.
 \end{proof}
 
-For example, reserve the well-founded trees and let $S_i$ contain all trees with $i+1$ infinite branches while excluding trees with every other finite number of branches. The tests may all contain the very same trees with infinitely many branches. The theorem supplies a map whose image avoids every such overlap. The single reserved class rules out all spurious positive answers.
+As an example reserve $\varnothing$ and prescribe spaces of $i+1$ points. Tests may share a set of trees with infinitely many branches and can disagree arbitrarily on its complement outside the prescribed types. Every such overlap is avoided by the image. The theorem makes no assertion that $\mathcal H_K$ is itself coanalytic for arbitrary $K$. In particular $\mathcal H_{\Baire}$ is analytic-complete, since sending $T$ to the tree of paired prefixes for $[T]\times\Baire$ continuously reduces ill-foundedness to that class.
+
+\section{The abstract complete-sequence argument}\label{sec:abstract}
+The tree proofs above use the form of the witnesses. Here we retain the abstract reduction from the first version, where the target can be any nonempty Polish space $Y$. Let $J$ be a nonempty finite or countable set of ordinary labels, with one additional label $*$. A sequence $(D_j)_{j\in J\cup\{*\}}$ of disjoint coanalytic subsets of $Y$ is complete if every disjoint coanalytic sequence on $\Baire$ is its simultaneous continuous preimage.
+
+\begin{theorem}\label{thm:abstract}
+Suppose that for every disjoint family of coanalytic sets $(R_j)$ on $\Baire$ indexed by $J\cup\{*\}$ there is a continuous $G:\Baire\to Y$ with $G(R_j)\subseteq D_j$. In particular a complete sequence suffices. For $i\in J$ let $A_i\subseteq\Baire$ be disjoint coanalytic sets and $S_i\subseteq Y$ coanalytic sets containing $D_i$ and missing every other $D_j$, including $D_*$. There is a continuous $f$ with
+\[
+                    f^{-1}(D_i)=f^{-1}(S_i)=A_i\qquad(i\in J).
+\]
+It can be chosen jointly continuously in the codes and the input.
+\end{theorem}
+\begin{proof}
+Use universal coanalytic sets $U\subseteq\Baire\times\Baire$ and $V\subseteq\Baire\times Y$ \cite[Sections~25 and~27]{kechris}. Write $a,c$ for interleaved sequences of codes for $A_i=U_{a_i}$ and $S_i=V_{c_i}$. The only coding fact we need about functions is a total Borel map
+\[
+                  \eval:\Baire\times\Baire^4\longrightarrow Y
+\]
+whose sections include all continuous functions $\Baire^4\to Y$.
+
+To see this, interleave the four arguments as $w$, choose a complete metric on $Y$ and a dense sequence $(y_m)$. A table $t(k,s)$ gives the $k$th approximation by the first prefix $s$ of $w$ with a positive entry. Use $y_{t(k,s)-1}$ on a hit and $y_0$ in its absence. These rules are Borel. Return the limit if the approximations are Cauchy and $y_0$ otherwise. The Cauchy condition is Borel and the limit map on the convergent sequences is Borel. For a given continuous function mark a prefix $s$ at accuracy $k$ by $m+1$ for the least $m$ whose $2^{-k}$-ball contains the image of that cylinder, using zero if there is no such $m$. Continuity gives a hit at each accuracy. This proves the coding assertion.
+
+On $w=(t,c,a,x)$ take demands
+\[
+       E_i=\{w:x\in U_{a_i}\},\qquad
+       E_*=\{w:\exists i\in J\ \eval(t,w)\in V_{c_i}\}.
+\]
+They are coanalytic by Borel substitution and countable union. Reduce them to disjoint coanalytic $R_j$ covering the union as in Section~\ref{sec:many}. The hypothesis gives $G:\Baire^4\to Y$ with $G(R_j)\subseteq D_j$. Now take a table $t_0$ for this $G$ and define $f(c,a,x)=G(t_0,c,a,x)$.
+
+At valid codes, $w=(t_0,c,a,x)$ cannot be in $R_*$, since then $G(w)$ would belong to $D_*$ and to some $S_i$. Any true demand is therefore covered by some ordinary $R_j$, giving both $x\in A_j$ and $G(w)\in D_j$. Disjointness determines $j$ from a true source label, and the exclusions determine the same $j$ from a positive test. This proves the identities. Joint continuity follows by fixing the first coordinate of $G$.
+\end{proof}
+
+For one ordinary label this gives the separator theorem for any complete pair, including Saint Raymond's example. The abstract proof uses only forward inclusions. The concrete tree construction supplies the additional rank and topological conclusions.
 
 \section{How much can uniformity buy?}
 \begin{proposition}\label{prop:sharp}
@@ -112,13 +375,16 @@ If $A\subseteq\Baire$ is coanalytic and non-Borel, no one Borel map $f$ reduces 
 Using $D_0$ as separator gives $f^{-1}(D_0)=A$. Every $y$ outside both sets may be adjoined to $D_0$, producing another coanalytic separator. Equality of the two preimages prevents $f$ from taking that value anywhere. Consequently $f^{-1}(D_1)=\Baire\setminus A$. This makes both $A$ and its complement coanalytic, so Souslin's theorem makes $A$ Borel.
 \end{proof}
 
-There is a second distinction between using a separator code and recognizing that it is valid. To make the latter precise, take the usual universal coanalytic system $V$ with continuous parametrization of sections: for each coanalytic $P\subseteq\Baire\times\Trees$ there is a continuous $h$ with $V_{h(z)}=P_z$. Such a system is obtained by coding coanalytic sets by trees for their analytic complements. A closed witness set on the product is coded by one tree on simultaneous finite prefixes. Fixing $z$ replaces the code by its section tree; each membership bit of that tree reads only a prefix of $z$. For this construction identify $\Trees$ with its closed space of binary membership codes.
+There is a second distinction between using a separator code and recognizing that it is valid. To make the latter precise, take the usual universal coanalytic system $V$ with continuous parametrization of sections. For each coanalytic $P\subseteq\Baire\times\Trees$ there is a continuous $h$ with $V_{h(z)}=P_z$. Such a system is obtained by coding coanalytic sets by trees for their analytic complements. A closed witness set on the product is coded by one tree on simultaneous finite prefixes. Fixing $z$ replaces the code by its section tree. Each membership bit of that tree reads only a prefix of $z$. For this construction identify $\Trees$ with its closed space of binary membership codes.
 
+\par\filbreak
 \begin{proposition}
 In that system, the set $K$ of codes for coanalytic separators of $\WF$ from $\UB$ is $\symbfup{\Pi}^1_2$-complete under continuous reductions.
 \end{proposition}
 \begin{proof}
-Failure means that some well-founded tree is missed or some uniquely branching tree is included. Both assertions are $\symbfup{\Sigma}^1_2$ by projection. For the lower bound, any $\symbfup{\Pi}^1_2$ set $B\subseteq\Baire$ has a coanalytic relation $R\subseteq\Baire^2$ with $z\in B$ exactly when $R_z$ is empty. Send $x$ to the linear tree $L_x$ of its finite prefixes. The range consists of the trees with exactly one node at each level and is Borel. The branch $x$ is read continuously on this range.
+Recall that $\UB$ is coanalytic. Indeed, in the finite-walk proof of Lemma~\ref{lem:analytic} replace the stopping rule by the condition that every child has a distinct sibling dominating it. A leaf satisfies the condition vacuously. Where it fails one can follow a child strictly above every sibling. On a well-founded tree this process stops. On a tree with two paths one can walk to their splitting position and stop, since either live child dominates every sibling. On a uniquely branching tree every permitted walk follows the one path and can never stop. This describes the complement of $\UB$ by an analytic condition.
+
+Validity fails when some well-founded tree is missed or some uniquely branching tree is included. Both assertions are $\symbfup{\Sigma}^1_2$ by projection. For the lower bound, any $\symbfup{\Pi}^1_2$ set $B\subseteq\Baire$ has a coanalytic relation $R\subseteq\Baire^2$ with $z\in B$ exactly when $R_z$ is empty. Send $x$ to the linear tree $L_x$ of its finite prefixes. The range consists of the trees with exactly one node at each level and is Borel. The branch $x$ is read continuously on this range.
 
 For each $z$ form the coanalytic family
 \[
@@ -127,12 +393,27 @@ For each $z$ form the coanalytic family
 Indeed the second set is coanalytic jointly in $(z,T)$ by restricting to the Borel range and reading the unique branch there. All $S_z$ contain $\WF$. They meet $\UB$ exactly when $R_z$ is nonempty. Choose a continuous $h$ coding these sections. Then $B=h^{-1}(K)$.
 \end{proof}
 
-\paragraph{Acknowledgement.} Astra assisted in developing the diagonal argument, checking the uniform statements against the earlier complete-pair results, and preparing the exposition.
+
+\section{Formal verification}
+The companion development uses Lean~4 and mathlib. In the code a tree is a predicate on finite lists with a separate prefix-closure condition. Closed sets and continuous maps are expressed by the prefix and box neighbourhoods of Section~\ref{sec:realize}. A coanalytic predicate is supplied by a closed projection. All these definitions are given in the source.
+
+\begin{itemize}
+\item \texttt{TreeSep.goh} and \texttt{TreeSep.parametric} give the separator reductions. The theorem \texttt{TreeSep.complete\_pair} treats disjoint coanalytic pairs.
+\item \texttt{TreeSep.exact\_fibres} gives the simultaneous result with ordinal ranks and an explicit parametrization of all branches in the negative case. The ordinal bound in \texttt{Boost} is the supremum of the finite successors of the input height.
+\item \texttt{TreeSep.prescribe} implements Theorem~\ref{thm:choice}. Theorems \texttt{dichotomy}, \texttt{misses\_baire} and \texttt{invariant\_complete} in the same namespace prove the hardness alternative, the omission of all Baire copies by a proper coanalytic invariant class, and completeness of each nontrivial such class. A common parametrization by two homeomorphisms expresses equality of topological types.
+\end{itemize}
+
+The compact-body test and its analytic-class consequence, the extension from closed subspaces to abstract zero-dimensional Polish spaces, arbitrary transfinite padding, the countable prescribed-type construction, the abstract evaluator and the statements on validity of codes are proved here on paper. The accompanying verification record lists the checked Lean declarations and their axiom dependencies.
+
+\section*{Acknowledgment}
+Astra developed the diagonal argument in the first version and the comparison-record construction in this revision. It worked out the ordinal estimates and the invariant-class argument, wrote and checked the Lean proofs, compared the conclusions with the earlier results and drafted the exposition. I am especially grateful for the insistence on checking what happens in every open part of the branch space. That question led from a cardinality bound to the prescribed-space theorem.
+
 \begin{thebibliography}{9}
 \bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Tianyuan workshop, 2025, Problem~5 (J.\ L. Goh), \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
 \bibitem{goh} J.\ L. Goh, \emph{Inseparable pairs and recursion theory}, Boise Extravaganza in Set Theory, June 2021, \href{https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/1/16136/files/2022/09/goh_inseparable_slides_BEST.pdf}{lecture slides}.
 \bibitem{sr} J. Saint Raymond, \emph{Complete pairs of coanalytic sets}, Fund. Math. \textbf{194} (2007), 267--281, \href{https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/194/3/89210/complete-pairs-of-coanalytic-sets}{publisher's edition}.
-\bibitem{camerlo} R. Camerlo, \emph{Complete sequences of coanalytic sets}, Fund. Math. \textbf{224} (2014), \href{https://www.impan.pl/shop/publication/transaction/download/product/88289}{publisher's edition}.
+\bibitem{cd} R. Camerlo and U. B. Darji, \emph{Construction of Borel inseparable coanalytic sets}, Real Anal. Exchange \textbf{28} (2002/03), 163--180, \href{https://doi.org/10.14321/realanalexch.28.1.0163}{publisher's edition}.
+\bibitem{camerlo} R. Camerlo, \emph{Complete sequences of coanalytic sets}, Fund. Math. \textbf{224} (2014), 1--16, \href{https://www.impan.pl/shop/publication/transaction/download/product/88289}{publisher's edition}.
 \bibitem{kechris} A.\ S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995, \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
 \end{thebibliography}
 \end{document}
