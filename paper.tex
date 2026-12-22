@@ -26,7 +26,7 @@
 \noindent\textbf{Abstract.}
 Goh proved that every coanalytic separator of well-founded trees from uniquely branching trees is coanalytic-complete. He asked for a classical descriptive-set-theoretic proof. We give one by realizing the closed set of comparison records for a test applied to its own output. A single embedding handles countably many tests. On acceptance, the output and each test tree dominate every given source rank by at least $\omega$. On rejection, the entire branch space is homeomorphic to Baire space. We also show that every nontrivial coanalytic property of trees invariant under homeomorphism of their branch spaces is coanalytic-complete. Every countable disjoint sequence of nonempty such classes is simultaneously complete. The coding space consists of all trees, including those with terminal nodes. Lean~4 proofs accompany the separator, rank, branch-space and invariant-completeness theorems.
 
-\section{A test with an unspecified answer}
+\section{Separation of well-founded and single-branch trees}
 Suppose that a rule must accept every tree with no infinite branch and reject every tree with one infinite branch. It has complete freedom on a tree with two branches. To understand how much freedom this leaves, consider the task of encoding a coanalytic set $A$ by trees. On $A$ we can arrange that there are no branches. Outside $A$ there is a difficulty. Requiring exactly one branch everywhere on the complement would make that complement coanalytic too. For a non-Borel $A$ this is impossible.
 
 Goh proved by recursion-theoretic methods that each coanalytic rule of this kind has the full complexity of well-foundedness \cite{goh,tianyuan}. Problem~5 of the Tianyuan list asks for a classical descriptive-set-theoretic argument. We make the test participate in the construction of its own input. The test will be forced to reject a large family of trees on which the original question imposes no condition.
@@ -60,7 +60,7 @@ Here is a concrete example. A branch space can have an isolated point, a compact
 
 Saint Raymond proved completeness of the pair $(\WF,\UB)$ and of the sequence of exact finite branch counts \cite[Theorems~23 and~27]{sr}. Camerlo and Darji studied Borel inseparability for prescribed compact spaces of branches \cite{cd}. Camerlo proved simultaneous completeness for countably many different compact types \cite[Theorem~9]{camerlo}. We use the same principle of recording choices in closed fibres. The two points needed here are control of \emph{every} nonempty open part of the residual fibre and the ability to prescribe a demand that reads the resulting tree. The proof of Theorem~\ref{thm:goh} below needs neither a complete-pair theorem nor a universal evaluator. Section~\ref{sec:abstract} gives a separate argument for abstract complete sequences.
 
-\section{Realizing a closed set that reads its output}\label{sec:realize}
+\section{Closed sets with output-dependent tests}\label{sec:realize}
 Let $s^\frown i$ denote extension by one digit. Write $z\sim_n w$ if the two reals agree below $n$. Use the finite boxes
 \[
      E_n=\{s: |s|<n,\ \forall i<|s|\ \ s(i)<n\}
@@ -128,7 +128,7 @@ The union $R_{\max}$ of all simulations is one by monotonicity. Then $\Gamma R_{
 
 If either tree is well founded, there is a unique fixed relation. For instance, for $U$ well founded use induction on $s$ to prove agreement of two fixed relations at $(s,t)$ for every $t$. Each test in $\Gamma$ uses the relation at a child of $s$. With $V$ well founded induct on $t$ instead. Well-founded induction applies also at a node outside the tree, since such a node has no legal child.
 
-\subsection*{Why record the least reply?}
+\subsection*{Least replies and uniqueness of records}
 Arbitrary winning choices can give many records even for a one-move game. A fixed relation need not be a closed condition on its bits either, since a claimed reply might keep moving farther out along the list of children. We store a least witness with zero reserved for failure.
 
 For $P\subseteq\omega$ let $\lambda(P)$ be $0$ if $P$ is empty and $1+\min P$ otherwise. A record consists first of two arrays of natural numbers $l,r$ satisfying
@@ -163,7 +163,7 @@ For the first assertion take $R_{\max}$ and leave all slots inactive. For the se
 
 For comparison with Saint Raymond's pair theorem, take disjoint coanalytic sets $X,Y$ and continuous trees $U(z),V(z)$ well founded exactly on $X,Y$, respectively. Such trees are obtained from closed projections by the construction of $L$ in Lemma~\ref{lem:fixed}, ignoring the tentative tree. Then $C(U(z),V(z))$ is empty on $X$, a singleton on $Y$, and a copy of $\Baire$ elsewhere. The closed realization gives an embedding with exactly these branch spaces.
 
-\subsection*{Letting the opponent inspect the resulting tree}
+\subsection*{Tests depending on the constructed tree}
 \begin{proof}[Proof of Theorem~\ref{thm:goh}]
 Choose continuous trees $U(z)$ and $V(z,T)$ so that
 \[
@@ -374,7 +374,7 @@ At valid codes, $w=(t_0,c,a,x)$ cannot be in $R_*$, since then $G(w)$ would belo
 
 For one ordinary label this gives the separator theorem for any complete pair, including Saint Raymond's example. The abstract proof uses only forward inclusions. The concrete tree construction supplies the additional rank and topological conclusions.
 
-\section{How much can uniformity buy?}
+\section{Failure of uniform Borel reduction}
 \begin{proposition}\label{prop:sharp}
 If $A\subseteq\Baire$ is coanalytic and non-Borel, no one Borel map $f$ reduces $A$ to every coanalytic separator of a disjoint coanalytic pair $(D_0,D_1)$.
 \end{proposition}
@@ -413,7 +413,7 @@ The companion development uses Lean~4 and mathlib. In the code a tree is a predi
 The compact-body test and its analytic-class consequence, the extension from closed subspaces to abstract zero-dimensional Polish spaces, arbitrary transfinite padding, the countable prescribed-type construction, the abstract evaluator and the statements on validity of codes are proved here on paper. The accompanying verification record lists the checked Lean declarations and their axiom dependencies.
 
 \section*{Acknowledgment}
-Astra developed the diagonal argument in the first version and the comparison-record construction in this revision. It worked out the ordinal estimates and the invariant-class argument, wrote and checked the Lean proofs, compared the conclusions with the earlier results and drafted the exposition. I am especially grateful for the insistence on checking what happens in every open part of the branch space. That question led from a cardinality bound to the prescribed-space theorem.
+Astra, an AI assistant from OpenAI, developed the diagonal argument in the first version and the comparison-record construction in this revision. It worked out the ordinal estimates and the invariant-class argument, wrote and checked the Lean proofs, compared the conclusions with the earlier results and drafted the exposition. I am especially grateful for the insistence on checking what happens in every open part of the branch space. That question led from a cardinality bound to the prescribed-space theorem.
 
 \begin{thebibliography}{9}
 \bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Tianyuan workshop, 2025, Problem~5 (J.\ L. Goh), \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
